@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+
+/* ---------- Fonts ---------- */
+@font-face { font-family: 'Urbanist'; src: url('/fonts/Urbanist-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Urbanist'; src: url('/fonts/Urbanist-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url('/fonts/DMSans-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url('/fonts/DMSans-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'DM Sans'; src: url('/fonts/DMSans-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('/fonts/InstrumentSerif-Italic.woff2') format('woff2'); font-style: italic; font-display: swap; }
+
+/* ---------- Brand tokens: change colours and fonts here ---------- */
+@theme {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Urbanist', sans-serif;
+  --font-accent: 'Instrument Serif', serif;
+
+  --color-ink: #0e1422; /* page background */
+  --color-panel: #131732; /* cards */
+  --color-raised: #222938; /* badges, mobile menu */
+  --color-line: #2d3a57; /* borders */
+  --color-cloud: #fbfbfb; /* text */
+  --color-primary: #4f46e5;
+  --color-violet: #7d76ff;
+  --color-lilac: #a78bfa;
+  --color-indigo: #2f27b1;
+}
+
+@layer base {
+  html { scroll-padding-top: 69px; }
+  body { @apply bg-ink font-sans leading-normal text-cloud/80 antialiased; }
+  h1, h2, h3 { @apply font-display text-cloud; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-lilac); outline-offset: 3px; border-radius: 6px; }
+}
+
+@layer components {
+  /* Page grid: every section sits between two vertical rules */
+  .section { @apply relative border-b border-line; }
+  .wrap { @apply mx-auto max-w-[1440px] px-4 md:px-6 lg:px-12 xl:px-16 2xl:px-20; }
+  .rails { @apply border-x border-line px-4 md:px-5 lg:px-6 xl:px-8 2xl:px-10; }
+  .roomy { @apply py-14 md:py-20 lg:py-24 xl:py-[100px]; }
+
+  .card { @apply rounded-xl border border-line/70 bg-panel sm:rounded-2xl lg:rounded-[20px]; }
+  .rule { @apply h-px w-full; background: linear-gradient(90deg, #1d2047 15%, #4f46e5 50%, #1c1f46 85%); }
+  .chip { @apply inline-block rounded-[10px] bg-linear-to-b from-violet/20 to-indigo/20 px-3 py-1.5 text-sm font-medium text-lilac; }
+  .badge { @apply inline-block rounded-[10px] border-[1.5px] border-lilac bg-raised px-3 py-1.5 text-sm font-medium text-lilac; }
+  .icon-box { @apply flex size-10.5 shrink-0 items-center justify-center rounded-[10px] bg-primary text-white; }
+
+  .gradient-text,
+  .h-page,
+  .h-section {
+    background: linear-gradient(180deg, #f8f8f8 62.71%, #7670de 90.4%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-bottom: 0.08em;
+  }
+  .h-page { @apply text-4xl font-semibold leading-[1.15] sm:text-5xl xl:text-[60px]; }
+  .h-section { @apply text-3xl font-semibold leading-[1.15] sm:text-4xl lg:text-5xl xl:text-[51px]; }
+
+  .btn {
+    @apply inline-flex cursor-pointer whitespace-nowrap items-center justify-center gap-2 rounded-[10px] px-[22px] py-3 text-center text-sm font-medium;
+    background-size: auto 200%;
+    transition: background-position 0.4s ease-in-out;
+  }
+  .btn:hover { background-position: bottom right; }
+  .btn:disabled { @apply cursor-not-allowed opacity-60; }
+  .btn-primary { @apply text-white; background-image: linear-gradient(to bottom, #6a62f0 0%, #2f27b1 51%, #6a62f0 100%); }
+  .btn-light {
+    @apply text-ink;
+    background-image: linear-gradient(to bottom, #fbfbfb 0%, #e3e3e3 51%, #fbfbfb 100%);
+    box-shadow: inset 3px 4px 5.3px #0000002e, inset -3px -4px 5.3px #00000026;
+  }
+  .btn-ghost { @apply border border-line text-cloud transition-colors hover:border-lilac; }
+
+  .field {
+    @apply w-full rounded-[10px] border border-line bg-linear-to-b from-violet/20 to-indigo/20 p-3 text-cloud outline-none transition-colors placeholder:text-cloud/60 focus:border-lilac;
+  }
+  select.field option { @apply bg-panel text-cloud; }
+
+  .text-link { @apply text-lilac underline underline-offset-4 hover:text-cloud; }
+
+  .prose h2 { @apply mt-10 mb-3 text-2xl font-medium; }
+  .prose p, .prose ul { @apply my-4; }
+  .prose ul { @apply list-disc space-y-2 pl-5; }
+}
+
+/* ---------- Motion ---------- */
+.rise { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(32px); } }
+
+.reveal-wait { opacity: 0; transform: translateY(40px); }
+.reveal-go { transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+.marquee { animation: marquee 40s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.hero-frame {
+  box-shadow: 0 -20px 100px rgb(79 70 229 / 0.4), 0 -6px 32px rgb(79 70 229 / 0.13);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .marquee { animation: none; }
+}

@@ -1,0 +1,194 @@
+<section class="section isolate overflow-hidden">
+  <img src="/img/banner-bg.webp" alt="" class="absolute inset-0 -z-1 size-full" fetchpriority="high" />
+  <div class="wrap">
+    <div class="rails pt-14 sm:pt-[72px]">
+      <div class="mx-auto max-w-[820px] text-center">
+        <span class="badge rise">For people building their own homes</span>
+        <h1
+          class="gradient-text rise mt-5 text-[40px] leading-[1.12] font-semibold sm:text-6xl xl:text-[78px] xl:tracking-[-1.2px]"
+          style="animation-delay: 80ms"
+        >
+          Build your home
+          <span class="font-accent font-normal italic">without</span> the hidden costs
+        </h1>
+        <p
+          class="rise mx-auto mt-5 max-w-[620px] text-base font-medium sm:text-lg md:text-xl"
+          style="animation-delay: 160ms"
+        >
+          BuildWithout brings self-builders together, shows what every service really costs, and ties
+          payments to work that has been checked.
+        </p>
+        <div class="rise mt-8 flex flex-wrap justify-center gap-3 lg:mt-10" style="animation-delay: 240ms">
+          <app-cta look="light">Get started free</app-cta>
+          <a routerLink="/how-it-works" class="btn btn-ghost">See how it works</a>
+        </div>
+      </div>
+      <app-project-preview class="rise mt-12 block" style="animation-delay: 320ms" />
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-label="What you can build without">
+  <div class="wrap">
+    <div class="rails py-12 sm:py-14">
+      <h2 class="mb-7 text-center text-xl font-medium text-cloud/80">Build without</h2>
+      <div
+        class="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%_88%,transparent)]"
+      >
+        <div class="marquee flex w-max">
+          @for (copy of [0, 1]; track copy) {
+            <ul class="flex shrink-0" [attr.aria-hidden]="copy ? true : null">
+              @for (word of without; track word) {
+                <li class="flex items-center gap-3 pr-12 font-display text-xl text-cloud sm:text-2xl">
+                  <app-icon name="x" class="text-violet" />{{ word }}
+                </li>
+              }
+            </ul>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="rails roomy flex flex-col items-center justify-between gap-10 lg:flex-row">
+      <div class="card w-full p-5 sm:p-8 lg:max-w-[540px]" appReveal>
+        <div class="flex items-center justify-between gap-4">
+          <p class="font-display text-xl font-medium text-cloud">Land document review</p>
+          <span class="chip">Example layout</span>
+        </div>
+        <div class="rule my-6"></div>
+        <dl class="space-y-5">
+          <div class="flex items-center gap-4">
+            <span class="icon-box"><app-icon name="scale" /></span>
+            <dt class="flex-1">Advocate’s charge</dt>
+            <dd class="font-medium text-cloud">Shown to you</dd>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="icon-box"><app-icon name="wallet" /></span>
+            <dt class="flex-1">BuildWithout fee</dt>
+            <dd class="font-medium text-cloud">Shown to you</dd>
+          </div>
+          <div class="flex items-center gap-4 border-t border-line/60 pt-5">
+            <span class="icon-box !bg-raised"><app-icon name="eye" /></span>
+            <dt class="flex-1">Hidden extras</dt>
+            <dd class="font-medium text-lilac">None</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="w-full lg:max-w-[575px]" appReveal>
+        <h2 class="h-section">Every price, split into two honest lines</h2>
+        <p class="mt-5">
+          Margins hide easily when you only see a total. Here, every service shows what the
+          professional or vendor charges and what we charge, side by side.
+        </p>
+        <div class="rule my-7"></div>
+        <ul class="space-y-4 font-medium">
+          <li class="flex gap-3">
+            <app-icon name="check" class="mt-0.5 text-violet" />No fee depends on a land sale going
+            through
+          </li>
+          <li class="flex gap-3">
+            <app-icon name="check" class="mt-0.5 text-violet" />Vendors never pay us for placement
+          </li>
+        </ul>
+        <div class="rule my-7"></div>
+        <a routerLink="/services" class="btn btn-primary">See services and pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="rails roomy flex flex-col justify-between gap-10 lg:flex-row">
+      <div class="w-full self-start lg:sticky lg:top-28 lg:max-w-[540px]">
+        <h2 class="h-section">From first question to finished home</h2>
+        <p class="mt-5">
+          You stay in charge of your land, your contracts and your decisions. We keep the path clear.
+        </p>
+        <a routerLink="/how-it-works" class="btn btn-ghost mt-7">
+          Read every step <app-icon name="arrow" class="size-4" />
+        </a>
+      </div>
+      <ol class="flex w-full flex-col gap-5 lg:max-w-[560px]">
+        @for (step of steps; track step.title; let i = $index) {
+          <li class="card p-5 md:pb-9" appReveal>
+            <div class="flex items-center justify-between">
+              <span class="icon-box"><app-icon [name]="step.icon" /></span>
+              <span class="chip">Step {{ i + 1 }}</span>
+            </div>
+            <h3 class="mt-7 text-xl font-medium">{{ step.title }}</h3>
+            <div class="rule my-4"></div>
+            <p class="text-cloud/70">{{ step.text }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="rails roomy">
+      <app-heading
+        badge="What you get"
+        title="Everything in the open, so nothing can hide"
+        intro="The tools a self-builder needs to see who did what, when, and for how much."
+      />
+      <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        @for (feature of features; track feature.title) {
+          <li class="card p-5 transition-colors hover:border-violet/60 md:pb-9" appReveal>
+            <span class="icon-box"><app-icon [name]="feature.icon" /></span>
+            <h3 class="mt-7 text-xl font-medium">{{ feature.title }}</h3>
+            <div class="rule my-4"></div>
+            <p class="text-cloud/70">{{ feature.text }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="rails roomy">
+      <div
+        class="card relative isolate flex flex-col justify-between gap-10 overflow-hidden bg-[radial-gradient(circle_at_100%_0%,rgb(79_70_229/0.45),transparent_55%)] px-5 py-10 sm:px-9 sm:py-14 lg:flex-row lg:pb-28"
+        appReveal
+      >
+        <img
+          src="/img/workflow-shape.png"
+          alt=""
+          loading="lazy"
+          class="absolute bottom-0 left-0 -z-1 w-full opacity-70"
+        />
+        <div class="max-w-[560px]">
+          <h2 class="h-section">Money moves when the work is verified</h2>
+          <p class="mt-5">
+            We never hold your money. Milestone payments are designed to sit with a regulated escrow
+            partner until an independent professional has certified the work.
+          </p>
+          <a routerLink="/how-it-works" fragment="payments" class="btn btn-primary mt-8"
+            >How payments work</a
+          >
+        </div>
+        <ol class="w-full space-y-3 lg:max-w-[440px]">
+          @for (step of release; track step.text) {
+            <li
+              class="flex items-center gap-4 rounded-xl border border-line/70 bg-ink/70 p-3.5 backdrop-blur-sm"
+            >
+              <span class="icon-box"><app-icon [name]="step.icon" /></span>{{ step.text }}
+            </li>
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-comparison />
+<app-faq />
+<app-closing-cta />

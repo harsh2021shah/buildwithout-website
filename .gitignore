@@ -1,0 +1,21 @@
+# Build output
+/dist
+/.angular
+/out-tsc
+
+# Dependencies
+/node_modules
+npm-debug.log
+
+# Secrets and local settings
+.env*
+/.claude
+
+# Purchased template source: never commit it
+/riteflow-template
+
+# Editors and system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
