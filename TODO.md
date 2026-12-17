@@ -17,7 +17,8 @@
 - [ ] Verify the new domain in the GitHub account's Pages settings.
 - [ ] In Web3Forms, update the form's name, allowed domain and notification email.
 - [ ] Redirect `build.societalpro.com` to the new address, so old links keep working.
-- [ ] Check `appUrl`, and set `appLive` to `true`.
+- [ ] Change `appUrl` from the temporary `https://bapp.societalpro.com` to `https://app.buildwithout.com`
+      once that address opens.
 - [ ] Update the domain in `README.md`.
 - [ ] Add the new address to Google Search Console and submit the sitemap.
 - [ ] Search the repository for `societalpro` to catch anything left over.
